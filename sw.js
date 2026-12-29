@@ -1,29 +1,61 @@
 // Service worker : met l'application en cache pour un usage hors ligne.
 // Pensez à incrémenter VERSION à chaque modification des fichiers.
-const VERSION = 'happy-double-v3';
+const PREFIX = 'fiches-scores-';
+const VERSION = PREFIX + 'v4';
 const ASSETS = [
   './',
   'index.html',
-  'app.css',
-  'app.js',
+  'home.css',
+  'home.js',
   'manifest.webmanifest',
-  'assets/sheet.svg',
+  'common/common.css',
+  'common/common.js',
   'assets/qr.svg',
-  'regles.pdf',
+  'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
+
+  'happy-double/',
+  'happy-double/index.html',
+  'happy-double/app.css',
+  'happy-double/app.js',
+  'happy-double/regles.pdf',
+  'happy-double/assets/sheet.svg',
+  'happy-double/assets/qr.svg',
+  'happy-double/icons/icon-192.png',
+  'happy-double/icons/icon-512.png',
+
+  'darwin/',
+  'darwin/index.html',
+  'darwin/app.css',
+  'darwin/app.js',
+  'darwin/assets/carte-monde.webp',
+  'darwin/assets/pion-darwin.png',
+  'darwin/assets/decouvertes.svg',
+  'darwin/assets/boussole.svg',
+  'darwin/assets/carte.svg',
+  'darwin/assets/publications.svg',
+  'darwin/assets/theories.svg',
+  'darwin/assets/naturaliste.svg',
+  'darwin/assets/qr.svg',
+  'darwin/icons/icon-192.png',
+  'darwin/icons/icon-512.png',
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(ASSETS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
+
+// « happy-double- » : anciens caches, avant le passage au multi-jeux. Les caches des autres sites
+// hébergés sur le même domaine ne sont pas touchés.
+const isOwnCache = k => k.startsWith(PREFIX) || k.startsWith('happy-double-');
 
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && isOwnCache(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -45,7 +77,7 @@ self.addEventListener('fetch', event => {
           if (response && (response.ok || response.type === 'opaque')) cache.put(request, response.clone());
           return response;
         })
-        .catch(() => (request.mode === 'navigate' ? cache.match('index.html') : undefined));
+        .catch(() => (request.mode === 'navigate' ? Response.redirect(self.registration.scope) : Response.error()));
       return cached || network;
     })
   );

@@ -1,7 +1,7 @@
 {
-  "name": "Happy Double – Feuille de score",
-  "short_name": "Happy Double",
-  "description": "Feuille de score Happy Double avec calcul automatique des points.",
+  "name": "Fiches de scores multi-jeux",
+  "short_name": "Fiches de scores",
+  "description": "Fiches de scores pour plusieurs jeux de société, avec calcul automatique des points.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

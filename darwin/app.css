@@ -1,0 +1,133 @@
+/* Sur les traces de Darwin : couleurs et feuille (le reste vient de ../common/common.css). */
+:root {
+  --bg: #182339;
+  --panel: #22304d;
+  --panel-2: #33456b;
+  --line: #4b5f8a;
+  --accent: #e0b04a;
+  --accent-dark: #a51a20;
+  --on-accent: #241a05;
+  --muted: #b9c3d8;
+  --gold: #cfa24a;
+  --ink: #2b2320;
+}
+
+/* ---------- Feuille ---------- */
+main { padding-top: 16px; }
+.fiche {
+  position: relative; container-type: inline-size;
+  max-width: 1000px; margin: 0 auto;
+  border-radius: 14px; overflow: hidden;
+  background: #fbf8ef; color: var(--ink);
+  box-shadow: 0 12px 34px #0007;
+}
+.fiche .map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; pointer-events: none; }
+.grid {
+  position: relative; display: grid;
+  grid-template-columns: minmax(66px, 1.15fr) repeat(var(--n), minmax(0, 1fr));
+  grid-auto-rows: clamp(54px, 9cqw, 78px);
+  padding: 1.6cqw;
+}
+.grid > * {
+  min-width: 0; margin: 0;
+  border: 0 solid var(--gold); border-bottom-width: 2px; border-left-width: 2px;
+}
+.title, .label { border-left-width: 0 !important; }
+.total, .total-label { border-bottom-width: 0 !important; }
+
+.title {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Alegreya', Georgia, serif; font-weight: 500; line-height: 1.05; text-align: center;
+  font-size: clamp(.62rem, 1.7cqw, 1rem);
+}
+.title b { font-size: 1.75em; font-weight: 700; color: var(--accent-dark); }
+
+.head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 3px 2px; }
+.head img { height: 46%; }
+.name {
+  width: 100%; padding: 1px 2px; border: 0; border-radius: 5px; outline: none;
+  background: transparent; color: var(--pen); text-align: center; text-overflow: ellipsis;
+  font-family: 'Kalam', cursive; font-weight: 700; font-size: clamp(.78rem, 2.3cqw, 1.2rem); line-height: 1.2;
+}
+.name::placeholder { color: #22304d80; }
+.name:focus { background: #ffffffc0; box-shadow: 0 0 0 2px var(--gold); }
+
+.label { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 4px; }
+.ics { display: flex; align-items: center; justify-content: center; gap: 3px; height: 100%; min-width: 0; }
+.ics img { height: min(82%, 52px); min-width: 0; max-width: 100%; object-fit: contain; }
+.ics img:not(:only-child) { height: min(60%, 38px); max-width: 42%; }
+.ics b { font-size: .9rem; }
+.txt { display: none; font-family: 'Alegreya', Georgia, serif; font-weight: 700; font-size: 1.05rem; }
+.total-label { font-family: 'Alegreya', Georgia, serif; font-weight: 700; font-size: clamp(.95rem, 2.6cqw, 1.4rem); }
+
+.cell, .total {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 2px; background: transparent; color: var(--pen);
+  font-family: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive; font-weight: 700; line-height: 1;
+  font-size: clamp(1.35rem, 4cqw, 2.1rem);
+}
+button.cell { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.cell:hover { background: #cfa24a26; }
+button.cell:focus-visible { outline: 3px solid var(--pen); outline-offset: -3px; }
+.cell small {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: .68rem; line-height: 1.15; color: #5f5548;
+}
+.cell.sel { background: #ffffffb0; box-shadow: inset 0 0 0 3px var(--green-dark); }
+.total { color: var(--ink); }
+.total.first { color: var(--accent-dark); background: #cfa24a40; }
+
+@container (min-width: 760px) {
+  .fiche:not(.blank) .grid { grid-template-columns: 210px repeat(var(--n), minmax(0, 1fr)); }
+  .fiche:not(.blank) .label { justify-content: flex-start; padding-left: 10px; }
+  .fiche:not(.blank) .label .ics { flex: 0 0 82px; }
+  .fiche:not(.blank) .total-label { justify-content: center; padding-left: 4px; }
+  .fiche:not(.blank) .txt { display: block; }
+}
+
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 14px; }
+.under .summary { margin: 0; }
+.btn[hidden] { display: none; }
+
+/* ---------- Clavier de saisie ---------- */
+.kp-sum {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 42px; padding: 4px 12px; border-radius: 10px;
+  background: #fbf8ef; color: var(--pen); font-size: 1.15rem; font-weight: 600;
+}
+.terms { flex: 1; display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+.terms i { font-style: normal; color: #7d7264; }
+.term {
+  flex: none; min-width: 34px; min-height: 32px; padding: 2px 9px;
+  border: 0; border-radius: 8px; background: #ebe1c6; color: inherit; cursor: pointer; white-space: nowrap;
+}
+.term.cur { box-shadow: inset 0 0 0 2px var(--green-dark); }
+.term.wait { background: transparent; cursor: default; }
+#kp-total { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.kp-quick { display: flex; gap: 6px; }
+.kp-quick[hidden] { display: none; }
+.kp-quick .act { flex: 1; }
+.kp-nums { grid-template-columns: repeat(7, 1fr); }
+.key.op { background: var(--accent); color: var(--on-accent); }
+.key.next { background: var(--green); color: #18240b; }
+
+.menu-item.static { cursor: default; gap: 8px; }
+.menu-item.static:hover { filter: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .btn { background: var(--panel); }
+.chips .icon { width: 14px; height: 14px; }
+
+/* ---------- Feuilles vierges imprimées ---------- */
+.fiche.blank { max-width: none; border-radius: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fiche.blank .grid {
+  height: 100%; grid-auto-rows: auto; grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-template-columns: 1.15fr repeat(var(--n), minmax(0, 1fr));
+}
+.fiche.blank .grid > * { border-bottom-width: .35mm; border-left-width: .35mm; }
+.fiche.blank .head { justify-content: flex-start; padding-top: .6cqw; }
+.fiche.blank .head img { height: 45%; }
+.fiche.blank .label { padding: .5cqw; }
+.fiche.blank .ics { gap: .5cqw; }
+.fiche.blank .ics b { font-size: 2.6cqw; }
+.fiche.blank .title { font-size: 1.75cqw; }
+.fiche.blank .total-label { font-size: 3.2cqw; }

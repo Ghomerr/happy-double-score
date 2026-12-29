@@ -1,0 +1,95 @@
+/* Happy Double : onglets joueurs et feuille (le reste vient de ../common/common.css). */
+/* ---------- Onglets joueurs ---------- */
+.players {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 12px 16px; scrollbar-width: thin;
+}
+.ptab {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 4px 5px 4px 14px;
+  border: 2px solid transparent; border-radius: 999px;
+  background: var(--panel); font-weight: 600; cursor: pointer;
+  max-width: 220px;
+}
+.ptab .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptab .pt {
+  min-width: 34px; padding: 2px 9px; border-radius: 999px;
+  background: var(--panel-2); font-variant-numeric: tabular-nums; text-align: center;
+}
+.ptab.active { border-color: var(--accent); background: #4b2b3a; }
+.ptab.active .pt { background: var(--accent); color: #fff; }
+.ptab.goal .pt { background: var(--green); color: #18240b; }
+.ptab.add { padding: 4px 14px; color: var(--muted); border-style: dashed; border-color: var(--line); }
+/* ---------- Feuille ---------- */
+.sheet-scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; }
+.sheet {
+  position: relative; container-type: inline-size;
+  width: 100%; min-width: 320px;
+  max-width: min(1200px, max(560px, calc((100dvh - 150px) * 1.4243)));
+  margin: 0 auto;
+  aspect-ratio: 382.428 / 268.498;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 12px 34px #0007;
+  user-select: none; -webkit-user-select: none;
+}
+.sheet-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.overlay { position: absolute; inset: 0; }
+.ov {
+  position: absolute; margin: 0; padding: 0;
+  border: 0; background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+button.ov { cursor: pointer; }
+
+.cell, .points, .total, .joker {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive; font-weight: 700;
+  color: var(--pen); line-height: 1;
+}
+.cell { font-size: 4cqw; border-radius: .35cqw; }
+.cell:hover, .points:hover { background: #0000000f; }
+.cell.sel {
+  z-index: 2;
+  background: #8cc64733;
+  box-shadow: inset 0 0 0 .45cqw var(--green-dark);
+}
+.cell .d { font-size: .78em; color: var(--accent-dark); margin-right: .08em; }
+.cell .paren { font-size: 1.3em; margin-left: .06em; color: var(--accent-dark); }
+.cell.dup .v { color: var(--red); text-decoration: underline wavy var(--red); text-decoration-thickness: .2cqw; }
+.cell.lost { opacity: .45; }
+
+.strike {
+  position: absolute; height: 0; pointer-events: none;
+  border-top: .5cqw solid var(--pen); border-radius: 1cqw;
+  transform: rotate(-1.6deg); opacity: .85;
+}
+
+.points { font-size: 4.2cqw; }
+.points .tag {
+  position: absolute; top: .4cqw; right: .6cqw;
+  font-family: 'Fredoka', sans-serif; font-size: 1.55cqw; font-weight: 600;
+  color: var(--accent-dark);
+}
+.points .tag.left { left: .6cqw; right: auto; color: var(--green-dark); }
+.points.elim .n { color: var(--red); }
+.total { font-size: 4.2cqw; color: #111; }
+
+.rowlabel.cur { box-shadow: inset 0 0 0 .4cqw #ffffffb0; border-radius: .3cqw; }
+
+.name {
+  font-family: 'Kalam', cursive; font-weight: 700; font-size: 3.4cqw;
+  color: var(--pen); padding: 0 .6cqw; outline: none; border-radius: .4cqw;
+  text-overflow: ellipsis;
+}
+.name::placeholder { color: #22304d55; }
+.name:focus { background: #8cc64726; }
+
+.joker { font-size: 3.3cqw; border-radius: .4cqw; }
+.joker.used::before, .joker.used::after {
+  content: ''; position: absolute; left: -6%; right: -6%; top: calc(50% - .22cqw);
+  height: .45cqw; border-radius: 1cqw; background: var(--red);
+}
+.joker.used::before { transform: rotate(45deg); }
+.joker.used::after { transform: rotate(-45deg); }
+
+.scores tbody tr { cursor: pointer; }

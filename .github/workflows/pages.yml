@@ -1,4 +1,4 @@
-# Publie la feuille de score sur GitHub Pages à chaque push sur main.
+# Publie les fiches de scores sur GitHub Pages à chaque push sur main.
 # Prérequis (une seule fois) : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
 name: Déploiement GitHub Pages
 
@@ -29,7 +29,7 @@ jobs:
       - name: Préparation du site
         run: |
           mkdir _site
-          cp -r index.html app.css app.js sw.js manifest.webmanifest regles.pdf assets icons _site/
+          cp -r index.html home.css home.js sw.js manifest.webmanifest common assets icons happy-double darwin _site/
 
       - name: Configuration de Pages
         uses: actions/configure-pages@v5

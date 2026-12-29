@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sur les traces de Darwin – Feuille de score</title>
+  <meta name="description" content="Feuille de score Sur les traces de Darwin : saisie par catégorie, cumul des points, total automatique, 1 à 5 joueurs.">
+  <meta name="theme-color" content="#22304d">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Fredoka:wght@400;500;600;700&family=Kalam:wght@700&display=swap">
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="app.css">
+  <style id="page-style"></style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="home-link">
+      <a class="btn" id="btn-home" href="../index.html" data-icon="grid" aria-label="Changer de jeu" title="Changer de jeu"></a>
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="36" height="36">
+        <div>Sur les traces de Darwin<small>Feuille de score</small></div>
+      </div>
+    </div>
+    <nav class="actions" aria-label="Actions">
+      <button type="button" class="btn primary" id="btn-scores" data-icon="trophy" aria-label="Scores"><span class="lbl">Scores</span></button>
+      <a class="btn" id="btn-rules" href="https://medias.sorryweare.fr/wp-content/uploads/2023/01/Rules_Darwin_FR.pdf" target="_blank" rel="noopener" data-icon="book" aria-label="Règles du jeu (PDF)"><span class="lbl">Règles</span></a>
+      <button type="button" class="btn" id="btn-print" data-icon="printer" aria-label="Imprimer"><span class="lbl">Imprimer</span></button>
+      <button type="button" class="btn" id="btn-menu" data-icon="menu" aria-label="Menu"></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="fiche" id="sheet"></div>
+    <div class="under">
+      <p class="summary" id="summary"></p>
+      <button type="button" class="btn" id="btn-add" data-icon="plus"><span>Joueur</span></button>
+    </div>
+  </main>
+
+  <section class="keypad" id="keypad" hidden aria-label="Saisie">
+    <div class="kp-inner">
+      <div class="kp-head">
+        <div class="kp-player">
+          <button type="button" class="kp-nav" data-act="prev-player" data-icon="chevron-left" aria-label="Joueur précédent"></button>
+          <strong id="kp-player"></strong>
+          <button type="button" class="kp-nav" data-act="next-player" data-icon="chevron-right" aria-label="Joueur suivant"></button>
+        </div>
+        <span class="kp-where" id="kp-where"></span>
+        <button type="button" class="kp-nav" data-act="close" data-icon="x" aria-label="Fermer le clavier"></button>
+      </div>
+      <div class="kp-sum"><div class="terms" id="kp-terms"></div><output id="kp-total"></output></div>
+      <p class="kp-hint" id="kp-hint"></p>
+      <div class="kp-quick" id="kp-quick"></div>
+      <div class="kp-nums" id="kp-nums">
+        <button type="button" class="key" data-key="1">1</button>
+        <button type="button" class="key" data-key="2">2</button>
+        <button type="button" class="key" data-key="3">3</button>
+        <button type="button" class="key" data-key="4">4</button>
+        <button type="button" class="key" data-key="5">5</button>
+        <button type="button" class="key op" data-key="+" aria-label="Plus : ajouter une valeur">+</button>
+        <button type="button" class="key del" data-key="del" data-icon="del" aria-label="Effacer le dernier chiffre"></button>
+        <button type="button" class="key" data-key="6">6</button>
+        <button type="button" class="key" data-key="7">7</button>
+        <button type="button" class="key" data-key="8">8</button>
+        <button type="button" class="key" data-key="9">9</button>
+        <button type="button" class="key" data-key="0">0</button>
+        <button type="button" class="key op" data-key="×" aria-label="Multiplier">×</button>
+        <button type="button" class="key next" data-act="next" aria-label="Case suivante">→</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toast-msg"></span>
+    <button type="button" class="btn small" id="toast-action" hidden></button>
+  </div>
+
+  <dialog id="dlg-scores" aria-labelledby="scores-title">
+    <div class="dlg-head">
+      <h2 id="scores-title">Scores</h2>
+      <button type="button" class="kp-nav" data-close data-icon="x" aria-label="Fermer"></button>
+    </div>
+    <div class="dlg-body">
+      <p class="status" id="scores-status"></p>
+      <div class="table-wrap"><table class="scores" id="scores-table"></table></div>
+      <p class="fine">En cas d'égalité, le plus de points dans la catégorie Théories l'emporte. Si l'égalité persiste, la victoire est partagée.</p>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-print" aria-labelledby="print-title">
+    <div class="dlg-head">
+      <h2 id="print-title">Imprimer des feuilles vierges</h2>
+      <button type="button" class="kp-nav" data-close data-icon="x" aria-label="Fermer"></button>
+    </div>
+    <div class="dlg-body">
+      <div class="choices">
+        <label class="choice"><input type="radio" name="layout" value="8" checked>
+          <span><b>8 feuilles par page</b>A4 portrait, 2 × 4, feuilles de 9,4 × 6,6 cm</span></label>
+        <label class="choice"><input type="radio" name="layout" value="4">
+          <span><b>4 feuilles par page</b>A4 paysage, 2 × 2, feuilles de 13,3 × 9,3 cm</span></label>
+      </div>
+      <p class="fine">Chaque feuille sert pour une partie, jusqu'à 5 joueurs.</p>
+      <div class="dlg-foot"><button type="button" class="btn primary" id="btn-do-print" data-icon="printer"><span>Imprimer</span></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-menu" aria-labelledby="menu-title">
+    <div class="dlg-head">
+      <h2 id="menu-title">Menu</h2>
+      <button type="button" class="kp-nav" data-close data-icon="x" aria-label="Fermer"></button>
+    </div>
+    <div class="dlg-body menu">
+      <button type="button" class="menu-item" id="m-new"><b>Nouvelle partie</b><span>Garde les joueurs, remet les scores à zéro</span></button>
+      <div class="menu-item static"><b>Retirer un joueur</b><div class="chips" id="m-players"></div></div>
+      <button type="button" class="menu-item danger" id="m-reset"><b>Tout réinitialiser</b><span>Efface les scores et les joueurs</span></button>
+      <button type="button" class="menu-item" id="m-help"><b>Aide à la saisie</b><span>Cumul des points, catégories, raccourcis clavier</span></button>
+      <button type="button" class="menu-item with-icon" id="m-share" data-icon="qr"><div class="mi-text"><b>Partager l'application</b><span>QR code et lien vers la version en ligne</span></div></button>
+      <button type="button" class="menu-item" id="m-install" hidden><b>Installer l'application</b><span>Ajouter les fiches de scores à l'écran d'accueil</span></button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-help" aria-labelledby="help-title">
+    <div class="dlg-head">
+      <h2 id="help-title">Aide à la saisie</h2>
+      <button type="button" class="kp-nav" data-close data-icon="x" aria-label="Fermer"></button>
+    </div>
+    <div class="dlg-body help">
+      <ul>
+        <li><b>Touchez une case</b> et tapez une valeur. Si la case contient déjà des points, la nouvelle valeur <b>s'ajoute</b> à la somme.</li>
+        <li><b>+</b> enchaîne plusieurs valeurs dans la même case (3 + 1 + 2). Les boutons <b>+1</b>, <b>+5</b>… ajoutent directement les valeurs courantes de la catégorie.</li>
+        <li><b>×</b> multiplie, par exemple 3 × 4 pour 3 boussoles et 4 cartes.</li>
+        <li><b>Corriger</b> : touchez une valeur de la somme, au-dessus du clavier, pour la retirer.</li>
+        <li><b>Découvertes</b> : PV des animaux visibles, plus 4 PV avec Robert Mc Cormick.</li>
+        <li><b>Cartographie</b> : nombre de boussoles × nombre de symboles carte visibles.</li>
+        <li><b>Publications</b> : 5 PV par publication rédigée.</li>
+        <li><b>Théories</b> : PV de chaque tuile Théorie.</li>
+        <li><b>Pion Darwin</b> : touchez la case du joueur qui le possède (2 PV). Un seul joueur peut l'avoir.</li>
+        <li><b>Clavier physique</b> : chiffres, <kbd>+</kbd>, <kbd>*</kbd>, <kbd>Entrée</kbd> / <kbd>Tab</kbd> (suivant), flèches, <kbd>Retour arrière</kbd>, <kbd>Suppr</kbd> (vider la case), <kbd>Échap</kbd>.</li>
+        <li>La partie en cours est enregistrée automatiquement sur cet appareil.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="../common/common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
